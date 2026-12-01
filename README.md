@@ -17,15 +17,15 @@ Nothing loads from YouTube before that, which keeps the no-trackers promise abov
 privacy policy says so in its website section. The iframe sends `strict-origin-when-cross-origin`
 because YouTube's player refuses to load without a referrer, while the pages send none. Each
 video has VideoObject JSON-LD in the page head. Use `.video.tall` for a vertical Short and
-`.videos` for a row of them. Current videos (2026-11-11): Gem Sweeper `VK5VexWlyZ0`, Quilt Bee `YscjTCfR6WM`,
+`.videos` for a row of them. Current videos: Gem Sweeper `VK5VexWlyZ0`, Music Block Puzzle `vQ8dpz1dG-E`,
 Strait Sweeper `b3fSf2jTIck`, and on the Apportionment Calculator page the
 iOS `PwQH0BlwuKk`, Android Lite `UnJv9vU5REw` and Android Pro `B3Tlbm96bvs` Shorts.
 
 ## Pages
 
-- `/`: home. Every public app with its stores, prices and ratings, Gem Sweeper as
+- `/`: home. Every public app with its stores, prices and ratings, Music Block Puzzle as
   the featured new game, and guides.
-- `/quilt-bee/`: Quilt Bee page and support (`#support`). Free on the App Store (since
+- `/quilt-bee/`: Music Block Puzzle page and support (`#support`). Free on the App Store (since
   2026-11-21) and Google Play.
 - `/minesweeper-strait-of-hormuz/`: the Strait Sweeper app page. The existing path stays
   available for bookmarks and store links; the site presents the game as Strait Sweeper.
@@ -48,10 +48,10 @@ iOS `PwQH0BlwuKk`, Android Lite `UnJv9vU5REw` and Android Pro `B3Tlbm96bvs` Shor
 - `/quilt-bee/privacy/`, `/privacy/` (Strait Sweeper), `/gem-sweeper/privacy/`: policies. Store listings and released apps link to
   these exact URLs; never move them. The 2026-11-10 redesign changed only their header,
   footer and stylesheet, not their text.
-- `/quilt-bee/delete-data/` was removed on 2026-11-10 at the owner's request: current Quilt Bee
+- `/quilt-bee/delete-data/` was removed on 2026-11-10 at the owner's request: current Music Block Puzzle
   creates no accounts of its own (Play Games / Game Center only). Play Console's Data safety form
   was updated the same day (no account creation; data-deletion link
-  `/quilt-bee/privacy/#choices`), and the Quilt Bee policy now routes deletion requests,
+  `/quilt-bee/privacy/#choices`), and the Music Block Puzzle policy now routes deletion requests,
   including earlier Firebase test-build records, to ticerapps@gmail.com.
 - `/app-ads.txt`: authorized advertising seller declaration; retain the existing
   Google publisher ID `pub-9806107692884322`.
@@ -108,7 +108,7 @@ YouTube, Snapchat, Reddit, X, QR codes, a bio link or anywhere else:
 - `assets/fonts/`: self-hosted Inter and Space Grotesk (latin subsets, SIL OFL; licences
   beside them).
 - `assets/badges/`: official App Store and Google Play badges.
-- `assets/apps/<app>/`: 384px WebP icons and 540px-wide WebP screenshots. Quilt Bee's icon
+- `assets/apps/<app>/`: 384px WebP icons and 540px-wide WebP screenshots. Music Block Puzzle's icon
   is the one Google Play serves; screenshots come from each game's store listing assets.
   `quilt-bee/assets/icon-512.png` is the earlier plush-bee icon, kept for old links.
 

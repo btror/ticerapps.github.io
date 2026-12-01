@@ -130,16 +130,16 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
 .avail .price { font-weight: 600; white-space: nowrap; }
 .avail .later { color: var(--dim); white-space: nowrap; }
 .more-link { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--mint); }
-.soon-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 24px; padding: 32px; border-radius: 22px; background: #1A1523; border: 1px solid #3A2C47; overflow: hidden; }
-.soon-card header { display: flex; align-items: center; gap: 16px; }
-.soon-card .icon { width: 72px; height: 72px; border-radius: 17px; flex: none; }
-.soon-card h3 { margin: 4px 0 0; font-size: 26px; line-height: 1.2; }
-.soon-card p { margin: 0; max-width: 560px; color: #D6CBE0; }
-.soon-card .more-link { color: #FF9FB6; align-self: flex-start; }
-.soon-card .peek { display: flex; justify-content: flex-end; align-items: flex-start; gap: 14px; height: 250px; }
-.soon-card .peek img { width: 170px; border-radius: 16px; }
-.soon-card .peek img:first-child { transform: translateY(10px); }
-.soon-card .peek img:last-child { transform: translateY(-14px); }
+.featured-game { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 24px; padding: 32px; border-radius: 22px; background: #19231F; border: 1px solid #3E493D; overflow: hidden; }
+.featured-game header { display: flex; align-items: center; gap: 16px; }
+.featured-game .icon { width: 72px; height: 72px; border-radius: 17px; flex: none; }
+.featured-game h3 { margin: 4px 0 0; font-size: 26px; line-height: 1.2; }
+.featured-game p { margin: 0; max-width: 560px; color: var(--soft); }
+.featured-game .more-link { color: var(--accent); align-self: flex-start; }
+.featured-game .peek { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 2vw, 22px); padding: 8px 0; }
+.featured-game .peek img { width: min(44%, 164px); border-radius: 12px; box-shadow: 0 8px 18px rgb(0 0 0 / 30%); }
+.featured-game .peek img:first-child { transform: translateY(8px); }
+.featured-game .peek img:last-child { transform: translateY(-8px); }
 
 /* Bands */
 .band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 48px; border-radius: 28px; background: #10251B; border: 1px solid #1F4031; }
@@ -159,7 +159,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
 .strip p { margin: 0; color: var(--dim); }
 .callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 36px; border-radius: 24px; background: #1A1523; border: 1px solid #3A2C47; }
 .callout h2 { margin: 0 0 4px; font-size: 26px; }
-.callout p { margin: 0; color: #D6CBE0; }
+.callout p { margin: 0; color: var(--soft); }
 
 /* Link and feature cards */
 .link-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
@@ -255,7 +255,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
 }
 @media (max-width: 960px) {
   .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
-  .band, .band.wide-text, .soon-card, .help { grid-template-columns: minmax(0, 1fr); }
+  .band, .band.wide-text, .featured-game, .help { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .home-hero, .app-hero { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -267,9 +267,9 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
   .wrap { padding: 0 16px; }
   .doc { padding: 40px 16px 56px; }
   .grid-4 { grid-template-columns: minmax(0, 1fr); }
-  .hide-sm, .shots img:nth-child(1), .shots img:nth-child(3), .soon-card .peek { display: none; }
+  .hide-sm, .shots img:nth-child(1), .shots img:nth-child(3) { display: none; }
   .shots img:nth-child(2) { width: 62%; }
-  .band, .band.wide-text, .methods, .help, .callout, .soon-card { padding: 28px 20px; }
+  .band, .band.wide-text, .methods, .help, .callout, .featured-game { padding: 28px 20px; }
   .band h2 { font-size: 30px; }
   .section-title, .methods h2 { font-size: 28px; }
   .section { padding-bottom: 64px; }
@@ -397,6 +397,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
 /* Click-to-play videos (assets/video.js): a still image hosted here until the visitor presses
    play, then YouTube's no-cookie player in the same box. .tall is a vertical Short. */
 .video { position: relative; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 24px 48px rgba(0, 0, 0, .45); }
+.video.gameplay-video { aspect-ratio: 3 / 2; }
 .video.tall { aspect-ratio: 9 / 16; max-width: 300px; border-radius: 22px; }
 .video > a { display: block; width: 100%; height: 100%; position: relative; }
 .video img { display: block; width: 100%; height: 100%; object-fit: cover; }
