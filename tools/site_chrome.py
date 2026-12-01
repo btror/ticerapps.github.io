@@ -10,23 +10,24 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS_VERSION = 7
+CSS_VERSION = 8
+STORE_SCRIPT = '<script src="/assets/store-device.js?v=1"></script>'
 
 CHEVRON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
 # Category heading (link or None), then the apps under it.
 GROUPS = [
     ("Minesweeper", ("/minesweeper/", "Games &amp; guides →"), [
-        ("/minesweeper-strait-of-hormuz/", "minesweeper", "Strait Sweeper", "iOS · Android", False),
-        ("/gem-sweeper/", "gem-sweeper", "Gem Sweeper", "Android · iOS soon", False),
+        ("/minesweeper-strait-of-hormuz/", "minesweeper", "Strait Sweeper", "iOS · Android", False, None),
+        ("/gem-sweeper/", "gem-sweeper", "Gem Sweeper", "Android · iOS soon", False, None),
     ]),
     ("Block puzzle", None, [
-        ("/quilt-bee/", "quilt-bee", "Music Block Puzzle", "iOS · Android", False),
+        ("/quilt-bee/", "quilt-bee", "Music Block Puzzle", "iOS · Android", False, None),
     ]),
     ("Tools", None, [
-        ("/apportionment-calculator/", "apportionment", "Apportionment Calculator", "iPhone · iPad · Mac", False),
-        ("/apportionment-calculator/#versions", "apportionment/icon-lite", "Apportionment Calculator Lite", "Android · Free", False),
-        ("/apportionment-calculator/#versions", "apportionment", "Apportionment Calculator Pro", "Android · $4.99", False),
+        ("/apportionment-calculator/", "apportionment", "Apportionment Calculator", "iPhone · iPad · Mac", False, "ios"),
+        ("/apportionment-calculator/#versions", "apportionment/icon-lite", "Apportionment Calculator Lite", "Android · Free", False, "android"),
+        ("/apportionment-calculator/#versions", "apportionment", "Apportionment Calculator Pro", "Android · $4.99", False, "android"),
     ]),
 ]
 
@@ -43,17 +44,22 @@ def menu():
             parts.append(f'<a class="group-label" href="{link[0]}">{name} <span>{link[1]}</span></a>')
         else:
             parts.append(f'<p class="group-label" style="margin:0">{name}</p>')
-        for href, icon, title, where, soon in apps:
+        for href, icon, title, where, soon, store in apps:
             # "app" uses assets/apps/app/icon.webp; "app/name" names another file there.
             icon_path = icon if '/' in icon else icon + '/icon'
             pill = '<span class="pill pill-soon">SOON</span>' if soon else ''
-            parts.append(f'<a class="apps-item" href="{href}"><img src="/assets/apps/{icon_path}.webp" alt="" width="40" height="40" loading="lazy"><span><strong>{title}</strong><small>{where}</small></span>{pill}</a>')
+            store_attr = f' data-store="{store}"' if store else ''
+            parts.append(f'<a class="apps-item"{store_attr} href="{href}"><img src="/assets/apps/{icon_path}.webp" alt="" width="40" height="40" loading="lazy"><span><strong>{title}</strong><small>{where}</small></span>{pill}</a>')
         parts.append('</div>')
     parts.append('<a class="apps-all" href="/#apps">All apps →</a></div></div><!-- apps-menu:end -->')
     return ''.join(parts)
 
 
 def apply(path, html):
+    html = re.sub(r'/assets/site\.css(?:\?v=\d+)?"', f'/assets/site.css?v={CSS_VERSION}"', html)
+    css = f'<link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">'
+    if css in html and STORE_SCRIPT not in html:
+        html = html.replace(css, STORE_SCRIPT + '\n  ' + css)
     if 'class="nav" aria-label="Main"' not in html:
         return html
     m = menu()
@@ -64,7 +70,7 @@ def apply(path, html):
                           lambda g: g[1] + m, html, count=1)
         if not n:
             raise SystemExit(f'{path}: no Apps link to replace')
-    return re.sub(r'/assets/site\.css(?:\?v=\d+)?"', f'/assets/site.css?v={CSS_VERSION}"', html)
+    return html
 
 
 def run(roots):

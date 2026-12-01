@@ -11,7 +11,8 @@
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=7">
+  <script src="/assets/store-device.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ticerapps">
   <meta property="og:title" content="Ticerapps · Puzzle games and calculators">
@@ -50,7 +51,7 @@
     <div class="wrap">
       <a class="brand" href="/"><img class="logo" src="/assets/brand/ticerapps-logo.webp?v=2" alt="" width="32" height="32">Ticerapps</a>
       <nav class="nav" aria-label="Main">
-        <!-- apps-menu:start --><div class="apps-menu"><details class="apps-toggle"><summary aria-controls="apps-panel">Apps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary></details><div class="apps-panel" id="apps-panel"><div class="apps-group"><a class="group-label" href="/minesweeper/">Minesweeper <span>Games &amp; guides →</span></a><a class="apps-item" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Strait Sweeper</strong><small>iOS · Android</small></span></a><a class="apps-item" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Gem Sweeper</strong><small>Android · iOS soon</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Block puzzle</p><a class="apps-item" href="/quilt-bee/"><img src="/assets/apps/quilt-bee/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Music Block Puzzle</strong><small>iOS · Android</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Tools</p><a class="apps-item" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator</strong><small>iPhone · iPad · Mac</small></span></a><a class="apps-item" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon-lite.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Lite</strong><small>Android · Free</small></span></a><a class="apps-item" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Pro</strong><small>Android · $4.99</small></span></a></div><a class="apps-all" href="/#apps">All apps →</a></div></div><!-- apps-menu:end -->
+        <!-- apps-menu:start --><div class="apps-menu"><details class="apps-toggle"><summary aria-controls="apps-panel">Apps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary></details><div class="apps-panel" id="apps-panel"><div class="apps-group"><a class="group-label" href="/minesweeper/">Minesweeper <span>Games &amp; guides →</span></a><a class="apps-item" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Strait Sweeper</strong><small>iOS · Android</small></span></a><a class="apps-item" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Gem Sweeper</strong><small>Android · iOS soon</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Block puzzle</p><a class="apps-item" href="/quilt-bee/"><img src="/assets/apps/quilt-bee/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Music Block Puzzle</strong><small>iOS · Android</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Tools</p><a class="apps-item" data-store="ios" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator</strong><small>iPhone · iPad · Mac</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon-lite.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Lite</strong><small>Android · Free</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Pro</strong><small>Android · $4.99</small></span></a></div><a class="apps-all" href="/#apps">All apps →</a></div></div><!-- apps-menu:end -->
         <a href="#guides">Guides</a>
         <a href="/support/">Privacy</a>
         <a href="/support/#help">Support</a>
@@ -89,8 +90,8 @@
           </header>
           <p>Clear a line to play a piano note. Clear several at once to play a chord. A new instrument joins every 2,500 points.</p>
           <ul class="avail">
-            <li><a href="https://apps.apple.com/us/app/quilt-bee-block-puzzle/id6819063727">App Store</a><span class="ok">Free</span></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.ticerapps.quiltbee">Google Play</a><span class="ok">Free</span></li>
+            <li data-store="ios"><a href="https://apps.apple.com/us/app/quilt-bee-block-puzzle/id6819063727">App Store</a><span class="ok">Free</span></li>
+            <li data-store="android"><a href="https://play.google.com/store/apps/details?id=com.ticerapps.quiltbee">Google Play</a><span class="ok">Free</span></li>
           </ul>
           <a class="more-link" href="/quilt-bee/">Explore the game <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
@@ -108,8 +109,8 @@
           </header>
           <p>Play no-guess Minesweeper boards, learn the patterns in 50 puzzles, or race the clock in Pattern Rush.</p>
           <ul class="avail">
-            <li><a href="https://play.google.com/store/apps/details?id=com.ticerapps.gemsweeper">Google Play</a><span class="ok">Free</span></li>
-            <li><span>App Store</span><span class="later">Coming soon</span></li>
+            <li data-store="android"><a href="https://play.google.com/store/apps/details?id=com.ticerapps.gemsweeper">Google Play</a><span class="ok">Free</span></li>
+            <li data-store="ios"><span>App Store</span><span class="later">Coming soon</span></li>
           </ul>
           <a class="more-link" href="/gem-sweeper/">Meet Gem Sweeper <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </article>
@@ -121,8 +122,8 @@
           </header>
           <p>Classic minesweeper on coastal boards, plus classic grids and 44 hand-built puzzles.</p>
           <ul class="avail">
-            <li><a href="https://apps.apple.com/us/app/minesweeper-strait-of-hormuz/id6795665498">App Store</a><span class="ok">Free · ★ 5.0</span></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.ticer.minesweeperstraitofhormuz">Google Play</a><span class="ok">Free · ★ 5.0</span></li>
+            <li data-store="ios"><a href="https://apps.apple.com/us/app/minesweeper-strait-of-hormuz/id6795665498">App Store</a><span class="ok">Free · ★ 5.0</span></li>
+            <li data-store="android"><a href="https://play.google.com/store/apps/details?id=com.ticer.minesweeperstraitofhormuz">Google Play</a><span class="ok">Free · ★ 5.0</span></li>
           </ul>
           <a class="more-link" href="/minesweeper-strait-of-hormuz/">Meet the game <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </article>
@@ -134,9 +135,9 @@
           </header>
           <p>Apportion seats with seven methods, compare the results, and see every step.</p>
           <ul class="avail">
-            <li><a href="https://apps.apple.com/us/app/apportionment-calculator/id6814687638">App Store · iPhone, iPad, Mac</a><span class="ok">Free</span></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.brandon.apportionmentcalculator">Google Play · Lite</a><span class="ok">Free · ★ 4.8</span></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.brandon.apportionmentcalculatorpro">Google Play · Pro</a><span class="price">$4.99</span></li>
+            <li data-store="ios"><a href="https://apps.apple.com/us/app/apportionment-calculator/id6814687638">App Store · iPhone, iPad, Mac</a><span class="ok">Free</span></li>
+            <li data-store="android"><a href="https://play.google.com/store/apps/details?id=com.brandon.apportionmentcalculator">Google Play · Lite</a><span class="ok">Free · ★ 4.8</span></li>
+            <li data-store="android"><a href="https://play.google.com/store/apps/details?id=com.brandon.apportionmentcalculatorpro">Google Play · Pro</a><span class="price">$4.99</span></li>
           </ul>
           <a class="more-link" href="/apportionment-calculator/">Meet the calculator <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </article>

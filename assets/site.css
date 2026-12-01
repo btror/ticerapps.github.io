@@ -88,6 +88,8 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
 .btn-gold:hover { background: #FFE3A3; color: #1A1404; }
 .btn-ghost { border: 1px solid #2C3D35; color: var(--ink); }
 .btn-ghost:hover { border-color: var(--dim); color: var(--ink); }
+html:is([data-device="ios"], [data-device="mac"]) [data-store="android"],
+html[data-device="play"] [data-store="ios"] { display: none; }
 .badge-link { display: inline-flex; align-items: center; border-radius: 10px; }
 .badge-apple { height: 52px; width: auto; }
 .badge-google { height: 78px; width: auto; margin: -13px -10px; }
@@ -297,7 +299,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
 .get-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .get-card .app-icon { width: 104px; height: 104px; }
 .get-card h1 { margin: 4px 0 0; font-size: 30px; line-height: 1.15; }
-.get-card .status { margin: 0; min-height: 1.6em; color: var(--dim); }
+.get-card .status { overflow-wrap: anywhere; margin: 0; min-height: 1.6em; color: var(--dim); }
 .get-card .actions { justify-content: center; }
 .get-card .by { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--dim); font-size: 14px; text-decoration: none; }
 .get-card .by img { width: 20px; height: 20px; border-radius: 5px; }
