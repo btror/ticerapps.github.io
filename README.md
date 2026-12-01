@@ -2,11 +2,11 @@
 
 Ticerapps' static GitHub Pages site, served at https://ticerapps.com (custom domain set
 on 2026-11-10; old `ticerapps.github.io/...` links redirect to the same path). No build
-step, analytics, cookies, third-party fonts, or trackers are added by this site. Three scripts
-exist: `assets/get.js` on the `/get/` download links below (reads the device type and the link's
-campaign tags, stores nothing), `assets/minesweeper/guides.js` on the pattern guide (the
+step, analytics, cookies, third-party fonts, or trackers are added by this site. The site uses
+`assets/store-device.js` to select store links from the browser's device type, `assets/get.js`
+to forward the `/get/` links with their campaign tags, `assets/minesweeper/guides.js` on the pattern guide (the
 practice boards; no network calls or storage) and `assets/video.js` on app pages with a video
-(see Videos). The header's Apps menu is HTML and CSS only.
+(see Videos). The Apps menu works without JavaScript.
 
 ## Videos
 
@@ -63,17 +63,17 @@ iOS `PwQH0BlwuKk`, Android Lite `UnJv9vU5REw` and Android Pro `B3Tlbm96bvs` Shor
 One link per app that sends each visitor to the right store, for TikTok, Instagram, Facebook,
 YouTube, Snapchat, Reddit, X, QR codes, a bio link or anywhere else:
 
-| Link | iPhone / iPad | Android | Mac | Other computers |
-| --- | --- | --- | --- | --- |
-| `ticerapps.com/get/quilt-bee/` | App Store | Google Play | app page | app page |
-| `ticerapps.com/get/minesweeper/` | App Store | Google Play | app page | app page |
-| `ticerapps.com/get/apportionment/` | App Store | Play, Lite | Mac App Store | app page |
-| `ticerapps.com/get/apportionment-pro/` | App Store | Play, Pro | Mac App Store | app page |
-| `ticerapps.com/get/gem-sweeper/` | Gem Sweeper page (not on the App Store yet) | Google Play | app page | app page |
+| Link | iPhone, iPad, Mac | Android, Windows, ChromeOS |
+| --- | --- | --- |
+| `ticerapps.com/get/quilt-bee/` | App Store | Google Play |
+| `ticerapps.com/get/minesweeper/` | App Store | Google Play |
+| `ticerapps.com/get/apportionment/` | App Store | Google Play Lite |
+| `ticerapps.com/get/apportionment-pro/` | App Store | Google Play Pro |
+| `ticerapps.com/get/gem-sweeper/` | Coming soon | Google Play |
 
-- Each page also shows both store badges, so a visitor whose in-app browser blocks the
-  automatic redirect can still tap through. Crawlers (link previews, ad review) stay on the
-  page and see the badges.
+- App pages show the matching store badge or a Coming soon label. Download links stay on
+  that label when the app is unreleased for the device. Other computers go to the app page
+  with both store choices. Crawlers and browsers without JavaScript see both choices in place.
 - Campaign tags: add `?src=tiktok&c=launch-week`, or let the ad platform append standard
   `utm_source` / `utm_medium` / `utm_campaign` / `utm_content`. Google Play receives them as
   the install referrer (Play Console acquisition reports). The App Store receives `ct=<source>-<campaign>`

@@ -1,6 +1,6 @@
 /* Ticerapps download links (/get/<app>/).
    Sends each visitor to the right store for their device. It reads only the browser's
-   user agent and this page's query string, stores nothing, and loads nothing else.
+   device selection and this page's query string, stores nothing, and loads nothing else.
 
    Store targets come from data attributes on <body>:
      data-ios       App Store URL for iPhone and iPad (empty: not on the App Store yet)
@@ -19,12 +19,7 @@
 (function () {
   var d = document.body.dataset;
   var q = new URLSearchParams(location.search);
-  var ua = navigator.userAgent || '';
-
-  var isBot = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i.test(ua);
-  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var isAndroid = !isIOS && /Android/i.test(ua);
-  var isMac = !isIOS && /Macintosh/.test(ua);
+  var device = document.documentElement.dataset.device;
 
   function tag(name, short) { return (q.get('utm_' + name) || (short && q.get(short)) || '').trim(); }
   var source = tag('source', 'src'), medium = tag('medium'), campaign = tag('campaign', 'c'), content = tag('content');
@@ -45,28 +40,25 @@
       '&ct=' + encodeURIComponent(ct) + '&mt=8';
   }
 
-  var ios = forApple(d.ios), android = forPlay(d.android);
+  var ios = forApple(device === 'mac' && d.mac ? d.mac : d.ios), android = forPlay(d.android);
   // The store buttons carry the same campaign tags as the redirect.
   var appleBtn = document.querySelector('[data-store="ios"]');
   var playBtn = document.querySelector('[data-store="android"]');
   if (appleBtn && ios) appleBtn.href = ios;
   if (playBtn && android) playBtn.href = android;
 
-  var target = isIOS ? (ios || d.fallback)
-    : isAndroid ? (android || d.fallback)
-    : isMac ? (d.mac ? forApple(d.mac) : d.desktop || d.fallback)
-    : (d.desktop || d.fallback);
+  if (device === 'crawler') return;
+  var isApple = device === 'ios' || device === 'mac';
+  var target = isApple ? ios : device === 'play' ? android : d.desktop || d.fallback;
+  // An unreleased app keeps its Coming soon badge on screen.
+  if (!target) return;
 
   var status = document.getElementById('status');
-  var label = isIOS && ios ? 'Opening the App Store…'
-    : isAndroid && android ? 'Opening Google Play…'
-    : (isIOS || isAndroid) ? 'Not in your store yet. Taking you to the app page…'
-    : '';
-
-  if (q.has('stay') || isBot || !target) {
-    if (status && q.has('stay')) status.textContent = 'Preview: this device would go to ' + target;
+  if (q.has('stay')) {
+    if (status) status.textContent = 'Preview: this device would go to ' + target;
     return;
   }
-  if (status && label) status.textContent = label;
+  if (status && isApple) status.textContent = 'Opening the App Store…';
+  if (status && device === 'play') status.textContent = 'Opening Google Play…';
   location.replace(target);
 })();
