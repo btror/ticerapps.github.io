@@ -10,7 +10,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS_VERSION = 6
+CSS_VERSION = 7
 
 CHEVRON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
@@ -21,7 +21,7 @@ GROUPS = [
         ("/gem-sweeper/", "gem-sweeper", "Gem Sweeper", "Android · iOS soon", False),
     ]),
     ("Block puzzle", None, [
-        ("/quilt-bee/", "quilt-bee", "Quilt Bee: Block Puzzle", "iOS · Android", False),
+        ("/quilt-bee/", "quilt-bee", "Music Block Puzzle", "iOS · Android", False),
     ]),
     ("Tools", None, [
         ("/apportionment-calculator/", "apportionment", "Apportionment Calculator", "iPhone · iPad · Mac", False),
