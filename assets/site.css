@@ -187,6 +187,7 @@ html[data-device="play"] [data-store="ios"] { display: none; }
 .facts .star { color: var(--gold); }
 .shots { display: flex; justify-content: center; align-items: center; margin: 0; }
 .shots img { width: 36%; max-width: 200px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, .5); }
+.theme-gem .shots img { aspect-ratio: 540 / 848; object-fit: cover; object-position: bottom; }
 .shots img:nth-child(1) { transform: rotate(-6deg) translateX(24px); }
 .shots img:nth-child(2) { position: relative; z-index: 1; width: 44%; max-width: 240px; border-radius: 22px; box-shadow: 0 28px 56px rgba(0, 0, 0, .6); }
 .shots img:nth-child(3) { transform: rotate(6deg) translateX(-24px); }

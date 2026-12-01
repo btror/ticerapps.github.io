@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/store-device.js?v=1"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=8">
+  <link rel="stylesheet" href="/assets/site.css?v=9">
   <link rel="stylesheet" href="/assets/minesweeper/guides.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ticerapps">
@@ -146,7 +146,7 @@
 
       <h2 id="flags">Flags mean certainty, not guesses</h2>
       <div class="tip"><b>House rule</b><p>A flag says “this is a mine”. The mine counter trusts you, so a wrong flag is a logic error, never bad luck. If you are not sure, leave the tile alone and work another part of the board until the numbers settle the question.</p></div>
-      <p>This matters more than it sounds. Flags feed chording: once the flags touching a number equal that number, tapping the number reveals every other tile around it. One wrong flag turns that shortcut into an explosion. Keep flags honest and chording becomes the fastest way to clear a board.</p>
+      <p>Once the flags around a number match its count, tap the number to open its remaining neighbours. This move is called chording. If one of those flags is wrong, the tap can open a mine.</p>
 
       <h2 id="reading">Reading the board</h2>
       <div class="diagram-row"><div class="tiles-mini" role="img" aria-label="Three 1s that all touch the same single hidden tile, which must be the mine"><span class="o">1</span><span class="o">1</span><span class="o">1</span><span class="x"></span><span class="f">⚑</span><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span></div><p><strong>Once a number has as many unflagged hidden neighbours as the mines it still needs, all of them are mines.</strong> Here the three 1s all touch a single hidden tile, so it is the mine. With that flag placed, every 1 is satisfied, and any other hidden tile touching them is safe.</p></div>
@@ -167,9 +167,8 @@
 
     <section class="band wide-text" style="margin-top: 72px" aria-labelledby="play-title">
       <div class="stack" style="gap: 16px">
-        <p class="eyebrow">Practise on a real board</p>
-        <h2 id="play-title">Put the patterns into practice.</h2>
-        <p>Strait Sweeper brings coastal boards, classic grids and hand-built puzzles to iPhone, iPad and Android.</p>
+        <h2 id="play-title">Your first board</h2>
+        <p>In Strait Sweeper, a classic grid starts with a safe opening. Use the numbers around it to find your next move.</p>
         <div class="actions"><a class="btn btn-gold" href="/minesweeper-strait-of-hormuz/">Get Strait Sweeper</a><a class="btn btn-ghost" href="/minesweeper/#games">Our Minesweeper games</a></div>
       </div>
       <div class="shots-pair">
